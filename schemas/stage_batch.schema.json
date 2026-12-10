@@ -1,0 +1,483 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_locator": {
+          "minLength": 1,
+          "title": "Source Locator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_id",
+        "source_locator"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Reconstruction": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "method": {
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "reconstruction_id": {
+          "minLength": 1,
+          "title": "Reconstruction Id",
+          "type": "string"
+        },
+        "standard_uncertainty_m": {
+          "exclusiveMinimum": 0,
+          "title": "Standard Uncertainty M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "reconstruction_id",
+        "method",
+        "standard_uncertainty_m",
+        "evidence_ids"
+      ],
+      "title": "Reconstruction",
+      "type": "object"
+    },
+    "Row": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "fold": {
+          "anyOf": [
+            {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fold"
+        },
+        "quality_flag": {
+          "enum": [
+            "observed",
+            "suspect",
+            "missing",
+            "reconstructed",
+            "interpolated",
+            "synthetic_control"
+          ],
+          "title": "Quality Flag",
+          "type": "string"
+        },
+        "reconstruction_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reconstruction Id"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_locator": {
+          "minLength": 1,
+          "title": "Source Locator",
+          "type": "string"
+        },
+        "source_row": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Row"
+        },
+        "source_sha256": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Sha256"
+        },
+        "source_time": {
+          "minLength": 1,
+          "title": "Source Time",
+          "type": "string"
+        },
+        "source_timezone": {
+          "minLength": 1,
+          "title": "Source Timezone",
+          "type": "string"
+        },
+        "station_id": {
+          "minLength": 1,
+          "title": "Station Id",
+          "type": "string"
+        },
+        "units": {
+          "enum": [
+            "m",
+            "cm",
+            "mm"
+          ],
+          "title": "Units",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "station_id",
+        "source_time",
+        "source_timezone",
+        "value",
+        "units",
+        "quality_flag",
+        "source_id",
+        "source_locator"
+      ],
+      "title": "Row",
+      "type": "object"
+    },
+    "Station": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark_id": {
+          "minLength": 1,
+          "title": "Benchmark Id",
+          "type": "string"
+        },
+        "coordinate_accuracy_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coordinate Accuracy M"
+        },
+        "datum_tie_id": {
+          "minLength": 1,
+          "title": "Datum Tie Id",
+          "type": "string"
+        },
+        "gauge_zero_m": {
+          "title": "Gauge Zero M",
+          "type": "number"
+        },
+        "height_system": {
+          "minLength": 1,
+          "title": "Height System",
+          "type": "string"
+        },
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "passport_evidence_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passport Evidence Id"
+        },
+        "station_id": {
+          "minLength": 1,
+          "title": "Station Id",
+          "type": "string"
+        },
+        "station_version_id": {
+          "minLength": 1,
+          "title": "Station Version Id",
+          "type": "string"
+        },
+        "valid_from": {
+          "format": "date-time",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "zero_change_document": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zero Change Document"
+        }
+      },
+      "required": [
+        "valid_from",
+        "station_id",
+        "station_version_id",
+        "name",
+        "longitude",
+        "latitude",
+        "coordinate_accuracy_m",
+        "gauge_zero_m",
+        "height_system",
+        "benchmark_id",
+        "datum_tie_id"
+      ],
+      "title": "Station",
+      "type": "object"
+    },
+    "Tie": {
+      "additionalProperties": false,
+      "properties": {
+        "correction_m": {
+          "title": "Correction M",
+          "type": "number"
+        },
+        "datum_tie_id": {
+          "minLength": 1,
+          "title": "Datum Tie Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "method": {
+          "enum": [
+            "measured_offset",
+            "documented_levelling",
+            "survey_documented_offset",
+            "synthetic"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "reviewed_by": {
+          "minLength": 1,
+          "title": "Reviewed By",
+          "type": "string"
+        },
+        "source_height_system": {
+          "minLength": 1,
+          "title": "Source Height System",
+          "type": "string"
+        },
+        "standard_uncertainty_m": {
+          "minimum": 0,
+          "title": "Standard Uncertainty M",
+          "type": "number"
+        },
+        "station_version_id": {
+          "minLength": 1,
+          "title": "Station Version Id",
+          "type": "string"
+        },
+        "target_height_system": {
+          "minLength": 1,
+          "title": "Target Height System",
+          "type": "string"
+        },
+        "valid_from": {
+          "format": "date-time",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "valid_from",
+        "datum_tie_id",
+        "station_version_id",
+        "source_height_system",
+        "target_height_system",
+        "correction_m",
+        "standard_uncertainty_m",
+        "evidence_ids",
+        "method",
+        "reviewed_by"
+      ],
+      "title": "Tie",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "reconstructions": {
+      "items": {
+        "$ref": "#/$defs/Reconstruction"
+      },
+      "title": "Reconstructions",
+      "type": "array"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/Row"
+      },
+      "minItems": 1,
+      "title": "Rows",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "3.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stations": {
+      "items": {
+        "$ref": "#/$defs/Station"
+      },
+      "minItems": 1,
+      "title": "Stations",
+      "type": "array"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "ties": {
+      "items": {
+        "$ref": "#/$defs/Tie"
+      },
+      "minItems": 1,
+      "title": "Ties",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "synthetic",
+    "stations",
+    "ties",
+    "rows"
+  ],
+  "title": "StageBatch",
+  "type": "object"
+}

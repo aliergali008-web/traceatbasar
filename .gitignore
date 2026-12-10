@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+data/
+registry/
+runs/
+validation-vault/
+*.egg-info/
+
+# Local documents, derived series and sealed observations
+attachments/
+*.pdf
+*.docx
+*.xlsx
+TRACE_ATBASAR_demo_*.html

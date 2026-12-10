@@ -1,0 +1,70 @@
+{
+  "provider": "Alaska Satellite Facility DAAC Search API",
+  "retrieved_utc": "2026-12-02T06:46:59+00:00",
+  "geojson_request": "https://api.daac.asf.alaska.edu/services/search/param?platform=Sentinel-1&processingLevel=GRD_HD&intersectsWith=POINT%2868.36+51.81%29&start=2017-03-25T00%3A00%3A00Z&end=2017-05-05T23%3A59%3A59Z&output=geojson",
+  "count_request": "https://api.daac.asf.alaska.edu/services/search/param?platform=Sentinel-1&processingLevel=GRD_HD&intersectsWith=POINT%2868.36+51.81%29&start=2017-03-25T00%3A00%3A00Z&end=2017-05-05T23%3A59%3A59Z&output=count",
+  "provider_count": 6,
+  "records": [
+    {
+      "sceneName": "S1B_IW_GRDH_1SDV_20170326T014211_20170326T014236_004873_00882F_D237",
+      "fileID": "S1B_IW_GRDH_1SDV_20170326T014211_20170326T014236_004873_00882F_D237-GRD_HD",
+      "startTime": "2017-03-26T01:42:11Z",
+      "stopTime": "2017-03-26T01:42:36Z",
+      "platform": "Sentinel-1B",
+      "processingLevel": "GRD_HD"
+    },
+    {
+      "sceneName": "S1B_IW_GRDH_1SDV_20170402T013401_20170402T013426_004975_008B31_B2B3",
+      "fileID": "S1B_IW_GRDH_1SDV_20170402T013401_20170402T013426_004975_008B31_B2B3-GRD_HD",
+      "startTime": "2017-04-02T01:34:01Z",
+      "stopTime": "2017-04-02T01:34:26Z",
+      "platform": "Sentinel-1B",
+      "processingLevel": "GRD_HD"
+    },
+    {
+      "sceneName": "S1B_IW_GRDH_1SDV_20170407T014212_20170407T014237_005048_008D3D_2B95",
+      "fileID": "S1B_IW_GRDH_1SDV_20170407T014212_20170407T014237_005048_008D3D_2B95-GRD_HD",
+      "startTime": "2017-04-07T01:42:12Z",
+      "stopTime": "2017-04-07T01:42:37Z",
+      "platform": "Sentinel-1B",
+      "processingLevel": "GRD_HD"
+    },
+    {
+      "sceneName": "S1B_IW_GRDH_1SDV_20170419T014212_20170419T014237_005223_009246_D244",
+      "fileID": "S1B_IW_GRDH_1SDV_20170419T014212_20170419T014237_005223_009246_D244-GRD_HD",
+      "startTime": "2017-04-19T01:42:12Z",
+      "stopTime": "2017-04-19T01:42:37Z",
+      "platform": "Sentinel-1B",
+      "processingLevel": "GRD_HD"
+    },
+    {
+      "sceneName": "S1B_IW_GRDH_1SDV_20170426T013402_20170426T013427_005325_00954D_9467",
+      "fileID": "S1B_IW_GRDH_1SDV_20170426T013402_20170426T013427_005325_00954D_9467-GRD_HD",
+      "startTime": "2017-04-26T01:34:02Z",
+      "stopTime": "2017-04-26T01:34:27Z",
+      "platform": "Sentinel-1B",
+      "processingLevel": "GRD_HD"
+    },
+    {
+      "sceneName": "S1B_IW_GRDH_1SDV_20170501T014213_20170501T014238_005398_00975F_840B",
+      "fileID": "S1B_IW_GRDH_1SDV_20170501T014213_20170501T014238_005398_00975F_840B-GRD_HD",
+      "startTime": "2017-05-01T01:42:13Z",
+      "stopTime": "2017-05-01T01:42:38Z",
+      "platform": "Sentinel-1B",
+      "processingLevel": "GRD_HD"
+    }
+  ],
+  "pixels_fetched": false,
+  "comparison_bbox": {
+    "geojson_request": "https://api.daac.asf.alaska.edu/services/search/param?platform=Sentinel-1&processingLevel=GRD_HD&start=2017-03-25T00%3A00%3A00Z&end=2017-05-05T23%3A59%3A59Z&output=geojson&bbox=68.35999%2C51.80999%2C68.36001%2C51.81001",
+    "retrieved_utc": "2026-12-02T06:47:36+00:00",
+    "scene_names": [
+      "S1B_IW_GRDH_1SDV_20170326T014211_20170326T014236_004873_00882F_D237",
+      "S1B_IW_GRDH_1SDV_20170402T013401_20170402T013426_004975_008B31_B2B3",
+      "S1B_IW_GRDH_1SDV_20170407T014212_20170407T014237_005048_008D3D_2B95",
+      "S1B_IW_GRDH_1SDV_20170419T014212_20170419T014237_005223_009246_D244",
+      "S1B_IW_GRDH_1SDV_20170426T013402_20170426T013427_005325_00954D_9467",
+      "S1B_IW_GRDH_1SDV_20170501T014213_20170501T014238_005398_00975F_840B"
+    ]
+  }
+}

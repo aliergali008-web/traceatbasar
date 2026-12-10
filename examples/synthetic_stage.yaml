@@ -1,0 +1,61 @@
+schema_version: '3.0'
+synthetic: true
+stations:
+- station_id: B1
+  station_version_id: B1-synthetic
+  name: Synthetic control B1
+  longitude: 0
+  latitude: 0
+  coordinate_accuracy_m: 1
+  valid_from: '2000-01-01T00:00:00Z'
+  valid_to: '2001-01-01T00:00:00Z'
+  gauge_zero_m: 100
+  height_system: SYNTHETIC_LOCAL
+  benchmark_id: SYNTHETIC_BM
+  zero_change_document: SYNTHETIC_ZERO
+  datum_tie_id: SYNTHETIC_TIE
+ties:
+- datum_tie_id: SYNTHETIC_TIE
+  station_version_id: B1-synthetic
+  source_height_system: SYNTHETIC_LOCAL
+  target_height_system: SYNTHETIC_TARGET
+  correction_m: 0.2
+  standard_uncertainty_m: 0.1
+  valid_from: '2000-01-01T00:00:00Z'
+  valid_to: '2001-01-01T00:00:00Z'
+  evidence_ids:
+  - SYNTHETIC_ZERO
+  method: measured_offset
+  reviewed_by: synthetic_fixture
+evidence:
+- evidence_id: SYNTHETIC_ZERO
+  source_id: SYNTHETIC_DOC
+  source_locator: fixture-1
+rows:
+- station_id: B1
+  source_time: '2000-02-01T00:00:00'
+  source_timezone: UTC
+  value: 100
+  units: cm
+  quality_flag: synthetic_control
+  source_id: SYNTHETIC_SERIES
+  source_locator: row-1
+  source_row: 1
+- station_id: B1
+  source_time: '2000-02-01T01:00:00'
+  source_timezone: UTC
+  value: 150
+  units: cm
+  quality_flag: synthetic_control
+  source_id: SYNTHETIC_SERIES
+  source_locator: row-2
+  source_row: 2
+- station_id: B1
+  source_time: '2000-02-01T02:00:00'
+  source_timezone: UTC
+  value: 200
+  units: cm
+  quality_flag: synthetic_control
+  source_id: SYNTHETIC_SERIES
+  source_locator: row-3
+  source_row: 3

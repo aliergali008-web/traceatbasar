@@ -1,0 +1,144 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Id"
+    },
+    "fold": {
+      "anyOf": [
+        {
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fold"
+    },
+    "quality_flag": {
+      "enum": [
+        "observed",
+        "suspect",
+        "missing",
+        "reconstructed",
+        "interpolated",
+        "synthetic_control"
+      ],
+      "title": "Quality Flag",
+      "type": "string"
+    },
+    "reconstruction_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reconstruction Id"
+    },
+    "source_id": {
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_locator": {
+      "minLength": 1,
+      "title": "Source Locator",
+      "type": "string"
+    },
+    "source_row": {
+      "anyOf": [
+        {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Row"
+    },
+    "source_sha256": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Sha256"
+    },
+    "source_time": {
+      "minLength": 1,
+      "title": "Source Time",
+      "type": "string"
+    },
+    "source_timezone": {
+      "minLength": 1,
+      "title": "Source Timezone",
+      "type": "string"
+    },
+    "station_id": {
+      "minLength": 1,
+      "title": "Station Id",
+      "type": "string"
+    },
+    "units": {
+      "enum": [
+        "m",
+        "cm",
+        "mm"
+      ],
+      "title": "Units",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value"
+    }
+  },
+  "required": [
+    "station_id",
+    "source_time",
+    "source_timezone",
+    "value",
+    "units",
+    "quality_flag",
+    "source_id",
+    "source_locator"
+  ],
+  "title": "Row",
+  "type": "object"
+}

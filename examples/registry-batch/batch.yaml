@@ -1,0 +1,16 @@
+schema_version: '3.0'
+batch_id: synthetic-event-example
+events:
+  - schema_version: '3.0'
+    event_id: ESYN
+    role: SYNTHETIC
+    lateral_regime: NONE
+    simulation: {}
+    observation:
+      quality_status: PENDING
+      reference_pixels_access: OPEN_DEVELOPMENT
+    calibration:
+      source_event: E2017
+      fit_gauge_offset: false
+      fit_arm_specific_profile: false
+      fit_lateral_volume_to_holdout: false

@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "crs": {
+      "const": "EPSG:32642",
+      "default": "EPSG:32642",
+      "title": "Crs",
+      "type": "string"
+    },
+    "height": {
+      "title": "Height",
+      "type": "integer"
+    },
+    "north": {
+      "title": "North",
+      "type": "integer"
+    },
+    "registration": {
+      "const": "PixelIsArea",
+      "default": "PixelIsArea",
+      "title": "Registration",
+      "type": "string"
+    },
+    "resolution": {
+      "enum": [
+        30,
+        60
+      ],
+      "title": "Resolution",
+      "type": "integer"
+    },
+    "west": {
+      "title": "West",
+      "type": "integer"
+    },
+    "width": {
+      "title": "Width",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "resolution",
+    "west",
+    "north",
+    "width",
+    "height"
+  ],
+  "title": "GridSpec",
+  "type": "object"
+}

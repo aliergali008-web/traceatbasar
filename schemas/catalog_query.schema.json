@@ -1,0 +1,96 @@
+{
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "geometry_wkt"
+      ]
+    },
+    {
+      "required": [
+        "bbox_wgs84"
+      ]
+    }
+  ],
+  "properties": {
+    "bbox_wgs84": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "type": "array"
+    },
+    "collection": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Collection"
+    },
+    "end_utc": {
+      "title": "End Utc",
+      "type": "string"
+    },
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "geometry_wkt": {
+      "title": "Geometry Wkt",
+      "type": "string"
+    },
+    "max_pages": {
+      "default": 256,
+      "maximum": 1000,
+      "minimum": 1,
+      "title": "Max Pages",
+      "type": "integer"
+    },
+    "page_size": {
+      "default": 100,
+      "maximum": 1000,
+      "minimum": 1,
+      "title": "Page Size",
+      "type": "integer"
+    },
+    "processing_level": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Processing Level"
+    },
+    "provider": {
+      "enum": [
+        "asf",
+        "cdse",
+        "stac"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "start_utc": {
+      "title": "Start Utc",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "event_id",
+    "start_utc",
+    "end_utc"
+  ],
+  "title": "Query",
+  "type": "object"
+}

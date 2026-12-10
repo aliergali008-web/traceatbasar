@@ -1,0 +1,122 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "benchmark_id": {
+      "minLength": 1,
+      "title": "Benchmark Id",
+      "type": "string"
+    },
+    "coordinate_accuracy_m": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Coordinate Accuracy M"
+    },
+    "datum_tie_id": {
+      "minLength": 1,
+      "title": "Datum Tie Id",
+      "type": "string"
+    },
+    "gauge_zero_m": {
+      "title": "Gauge Zero M",
+      "type": "number"
+    },
+    "height_system": {
+      "minLength": 1,
+      "title": "Height System",
+      "type": "string"
+    },
+    "latitude": {
+      "maximum": 90,
+      "minimum": -90,
+      "title": "Latitude",
+      "type": "number"
+    },
+    "longitude": {
+      "maximum": 180,
+      "minimum": -180,
+      "title": "Longitude",
+      "type": "number"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "passport_evidence_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Passport Evidence Id"
+    },
+    "station_id": {
+      "minLength": 1,
+      "title": "Station Id",
+      "type": "string"
+    },
+    "station_version_id": {
+      "minLength": 1,
+      "title": "Station Version Id",
+      "type": "string"
+    },
+    "valid_from": {
+      "format": "date-time",
+      "title": "Valid From",
+      "type": "string"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid To"
+    },
+    "zero_change_document": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Zero Change Document"
+    }
+  },
+  "required": [
+    "valid_from",
+    "station_id",
+    "station_version_id",
+    "name",
+    "longitude",
+    "latitude",
+    "coordinate_accuracy_m",
+    "gauge_zero_m",
+    "height_system",
+    "benchmark_id",
+    "datum_tie_id"
+  ],
+  "title": "Station",
+  "type": "object"
+}

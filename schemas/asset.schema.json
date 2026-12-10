@@ -1,0 +1,121 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "access_class": {
+      "enum": [
+        "PUBLIC",
+        "RESTRICTED",
+        "HOLDOUT"
+      ],
+      "title": "Access Class",
+      "type": "string"
+    },
+    "asset_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "asset_type": {
+      "enum": [
+        "metadata",
+        "engineering",
+        "stage",
+        "eo_pixels",
+        "synthetic"
+      ],
+      "title": "Asset Type",
+      "type": "string"
+    },
+    "byte_count": {
+      "minimum": 0,
+      "title": "Byte Count",
+      "type": "integer"
+    },
+    "event_ids": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Event Ids",
+      "type": "array"
+    },
+    "height_system": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Height System"
+    },
+    "relative_path": {
+      "minLength": 1,
+      "title": "Relative Path",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "3.0",
+      "default": "3.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sha256": {
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "source_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_locator": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Source Locator",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "REGISTERED",
+        "ACCEPTED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "units": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Units"
+    }
+  },
+  "required": [
+    "asset_id",
+    "source_id",
+    "relative_path",
+    "sha256",
+    "byte_count",
+    "asset_type",
+    "access_class",
+    "status",
+    "source_locator"
+  ],
+  "title": "Asset",
+  "type": "object"
+}

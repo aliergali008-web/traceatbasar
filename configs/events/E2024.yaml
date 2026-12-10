@@ -1,0 +1,27 @@
+schema_version: '3.0'
+event_id: E2024
+role: primary_confirmatory
+station_version_id: null
+datum_tie_id: null
+stage_artifact_id: null
+geometry_artifact_id: null
+controls_artifact_id: null
+boundary_artifact_id: null
+lateral_package_id: null
+initial_state_artifact_id: null
+lateral_regime: UNKNOWN
+simulation:
+  start_utc: null
+  end_utc: null
+observation:
+  primary_sensor: sentinel_2_l2a
+  selected_scene_id: null
+  acquisition_time_rule: null
+  protocol_id: null
+  quality_status: PENDING
+  reference_pixels_access: SEALED
+calibration:
+  source_event: E2017
+  fit_gauge_offset: false
+  fit_arm_specific_profile: false
+  fit_lateral_volume_to_holdout: false

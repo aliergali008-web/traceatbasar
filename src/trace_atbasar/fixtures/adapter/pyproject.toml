@@ -1,0 +1,5 @@
+[project]
+name = "trace-miniature-sfincs-adapter"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["hydromt-sfincs==2.0.0", "hydromt==1.4.1", "ipython>=8,<10"]

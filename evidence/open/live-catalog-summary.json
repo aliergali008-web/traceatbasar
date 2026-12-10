@@ -1,0 +1,263 @@
+[
+  {
+    "closed_utc": "2026-12-02T07:28:01.240758+00:00",
+    "error": null,
+    "error_code": null,
+    "event": "E2017",
+    "pixels_fetched": false,
+    "provider": "asf",
+    "provider_matched_count": 6,
+    "returned_count": 6,
+    "schema_version": "3.0",
+    "sha256": {
+      "counts.json": "796d0312e9e4dbc50d3644cf4757c5dc80b80f9978d9a354773ca61a8f63a9cb",
+      "http.jsonl": "e610112b52c7d797c6e16cf49dc3b2e2757488b2562cfc6b09de72d4d3381afe",
+      "raw/0001.bin": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "raw/0002.bin": "a04794ad42289c4751584ce320a9fccf3b18ceeb847aa528f342c03a0fdba97c",
+      "request.json": "a75e3fa18a0075e05789baa99bee03e08b199769f7db2c44fff0cf61c360a00f",
+      "scenes.parquet": "d4b0ab80483e53d0fb1ab30971296316abc16df96f14fa01219a435f84cce366"
+    },
+    "status": "COMPLETE_METADATA_ONLY",
+    "excluded_by_start_window": 0,
+    "traversed_count": 6,
+    "local_archive": "data/raw/catalog/scope_checked/E2017_asf",
+    "request": {
+      "endpoint": "https://api.daac.asf.alaska.edu/services/search/param",
+      "params": {
+        "end": "2017-05-05T23:59:59Z",
+        "intersectsWith": "POINT(68.36 51.81)",
+        "output": "geojson",
+        "platform": "Sentinel-1",
+        "processingLevel": "GRD_HD",
+        "start": "2017-03-25T00:00:00Z"
+      },
+      "pixels_fetched": false,
+      "spec": {
+        "collection": "Sentinel-1",
+        "end": "2017-05-05T23:59:59Z",
+        "event": "E2017",
+        "geometry": "POINT(68.36 51.81)",
+        "max_pages": 256,
+        "page_size": 100,
+        "processing_level": "GRD_HD",
+        "provider": "asf",
+        "start": "2017-03-25T00:00:00Z"
+      }
+    },
+    "http": [
+      {
+        "method": "GET",
+        "url": "https://api.daac.asf.alaska.edu/services/search/param?platform=Sentinel-1&processingLevel=GRD_HD&intersectsWith=POINT%2868.36+51.81%29&start=2017-03-25T00%3A00%3A00Z&end=2017-05-05T23%3A59%3A59Z&output=count",
+        "body": null,
+        "attempt": 1,
+        "time_utc": "2026-12-02T07:27:57.260158+00:00",
+        "status": 200,
+        "raw": "raw/0001.bin"
+      },
+      {
+        "method": "GET",
+        "url": "https://api.daac.asf.alaska.edu/services/search/param?platform=Sentinel-1&processingLevel=GRD_HD&intersectsWith=POINT%2868.36+51.81%29&start=2017-03-25T00%3A00%3A00Z&end=2017-05-05T23%3A59%3A59Z&output=geojson",
+        "body": null,
+        "attempt": 1,
+        "time_utc": "2026-12-02T07:27:59.872656+00:00",
+        "status": 200,
+        "raw": "raw/0002.bin"
+      }
+    ],
+    "scenes": [
+      {
+        "scene_id": "S1B_IW_GRDH_1SDV_20170326T014211_20170326T014236_004873_00882F_D237-GRD_HD",
+        "acquisition_start_utc": "2017-03-26T01:42:11+00:00"
+      },
+      {
+        "scene_id": "S1B_IW_GRDH_1SDV_20170402T013401_20170402T013426_004975_008B31_B2B3-GRD_HD",
+        "acquisition_start_utc": "2017-04-02T01:34:01+00:00"
+      },
+      {
+        "scene_id": "S1B_IW_GRDH_1SDV_20170407T014212_20170407T014237_005048_008D3D_2B95-GRD_HD",
+        "acquisition_start_utc": "2017-04-07T01:42:12+00:00"
+      },
+      {
+        "scene_id": "S1B_IW_GRDH_1SDV_20170419T014212_20170419T014237_005223_009246_D244-GRD_HD",
+        "acquisition_start_utc": "2017-04-19T01:42:12+00:00"
+      },
+      {
+        "scene_id": "S1B_IW_GRDH_1SDV_20170426T013402_20170426T013427_005325_00954D_9467-GRD_HD",
+        "acquisition_start_utc": "2017-04-26T01:34:02+00:00"
+      },
+      {
+        "scene_id": "S1B_IW_GRDH_1SDV_20170501T014213_20170501T014238_005398_00975F_840B-GRD_HD",
+        "acquisition_start_utc": "2017-05-01T01:42:13+00:00"
+      }
+    ]
+  },
+  {
+    "closed_utc": "2026-12-02T07:28:08.247654+00:00",
+    "error": null,
+    "error_code": null,
+    "event": "E2024",
+    "pixels_fetched": false,
+    "provider": "cdse",
+    "provider_matched_count": 0,
+    "returned_count": 0,
+    "schema_version": "3.0",
+    "sha256": {
+      "counts.json": "5089cc71d919775397fc15e720233e702fd1a6dfaf6bef04fd33f8e14d970051",
+      "http.jsonl": "23ecfcccc5d5e15c6482e2e05558682726969a98c28102bf6f4b69b8fdf76ffd",
+      "raw/0001.bin": "2c400091d744458bd0deea59021efafbdfc70bcbbef614a13c45e1cbd5a8e6ee",
+      "request.json": "098b77addc359964ca7808228b44916380fce812e08861f2adcecf2d590a1442",
+      "scenes.parquet": "fe3f3392831e66255a78efeb8f65173ff716b544c6a50c02f3b1342033e2d63b"
+    },
+    "status": "COMPLETE_METADATA_ONLY",
+    "excluded_by_start_window": 0,
+    "traversed_count": 0,
+    "local_archive": "data/raw/catalog/scope_checked/E2024_cdse",
+    "request": {
+      "endpoint": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+      "params": {
+        "$count": "true",
+        "$filter": "Collection/Name eq 'SENTINEL-1' and ContentDate/Start ge 2024-01-01T00:00:00Z and ContentDate/Start lt 2025-01-01T00:00:00Z and OData.CSC.Intersects(area=geography'SRID=4326;POLYGON ((68.52 51.7, 68.52 51.92, 68.2 51.92, 68.2 51.7, 68.52 51.7))')",
+        "$orderby": "ContentDate/Start asc,Id asc",
+        "$top": 100
+      },
+      "pixels_fetched": false,
+      "spec": {
+        "collection": "SENTINEL-1",
+        "end": "2025-01-01T00:00:00Z",
+        "event": "E2024",
+        "geometry": "POLYGON ((68.52 51.7, 68.52 51.92, 68.2 51.92, 68.2 51.7, 68.52 51.7))",
+        "max_pages": 256,
+        "page_size": 100,
+        "processing_level": null,
+        "provider": "cdse",
+        "start": "2024-01-01T00:00:00Z"
+      }
+    },
+    "http": [
+      {
+        "method": "GET",
+        "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+ContentDate%2FStart+ge+2024-01-01T00%3A00%3A00Z+and+ContentDate%2FStart+lt+2025-01-01T00%3A00%3A00Z+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOLYGON+%28%2868.52+51.7%2C+68.52+51.92%2C+68.2+51.92%2C+68.2+51.7%2C+68.52+51.7%29%29%27%29&%24count=true&%24top=100&%24orderby=ContentDate%2FStart+asc%2CId+asc",
+        "body": null,
+        "attempt": 1,
+        "time_utc": "2026-12-02T07:28:01.637111+00:00",
+        "status": 200,
+        "raw": "raw/0001.bin"
+      }
+    ],
+    "scenes": []
+  },
+  {
+    "closed_utc": "2026-12-02T07:28:11.018787+00:00",
+    "error": null,
+    "error_code": null,
+    "event": "E2024",
+    "pixels_fetched": false,
+    "provider": "stac",
+    "provider_matched_count": 12,
+    "returned_count": 12,
+    "schema_version": "3.0",
+    "sha256": {
+      "counts.json": "6598312a221d352e3ec011289242a04a3b67237f9e143935174eaa0abea303a8",
+      "http.jsonl": "fdce6f7f1ed3398428a2638a7f4a12a3935604ef297381131a9aa81adb124838",
+      "raw/0001.bin": "516bf26f8cc03c8616264fad068f3c4baeb17460c030b4b0625f3371c28c223e",
+      "raw/0002.bin": "6307f5cb4eed4fdc3e941c134b54356c65a072cd81dbaff0126dda2344b87763",
+      "request.json": "b516983c51d4fb581ef5ed65af86591d7c79a36f72009dae760c3081b2f411c9",
+      "scenes.parquet": "cf27b86632f4cb17f0829459d8fb6591895f3c1e170632dfc68a6a449406ed73"
+    },
+    "status": "COMPLETE_METADATA_ONLY",
+    "excluded_by_start_window": 0,
+    "traversed_count": 12,
+    "local_archive": "data/raw/catalog/scope_checked/E2024_stac",
+    "request": {
+      "endpoint": "https://earth-search.aws.element84.com/v1/search",
+      "params": {
+        "collections": "sentinel-2-l2a",
+        "datetime": "2024-04-01T00:00:00Z/2024-04-30T23:59:59.999999Z",
+        "intersects": "{\"type\":\"Polygon\",\"coordinates\":[[[68.52,51.7],[68.52,51.92],[68.2,51.92],[68.2,51.7],[68.52,51.7]]]}",
+        "limit": 100
+      },
+      "pixels_fetched": false,
+      "spec": {
+        "collection": "sentinel-2-l2a",
+        "end": "2024-05-01T00:00:00Z",
+        "event": "E2024",
+        "geometry": "POLYGON ((68.52 51.7, 68.52 51.92, 68.2 51.92, 68.2 51.7, 68.52 51.7))",
+        "max_pages": 256,
+        "page_size": 100,
+        "processing_level": null,
+        "provider": "stac",
+        "start": "2024-04-01T00:00:00Z"
+      }
+    },
+    "http": [
+      {
+        "method": "GET",
+        "url": "https://earth-search.aws.element84.com/v1/search?intersects=%7B%22type%22%3A%22Polygon%22%2C%22coordinates%22%3A%5B%5B%5B68.52%2C51.7%5D%2C%5B68.52%2C51.92%5D%2C%5B68.2%2C51.92%5D%2C%5B68.2%2C51.7%5D%2C%5B68.52%2C51.7%5D%5D%5D%7D&datetime=2024-04-01T00%3A00%3A00Z%2F2024-04-30T23%3A59%3A59.999999Z&collections=sentinel-2-l2a&limit=100",
+        "body": null,
+        "attempt": 1,
+        "time_utc": "2026-12-02T07:28:08.684972+00:00",
+        "status": 200,
+        "raw": "raw/0001.bin"
+      },
+      {
+        "method": "GET",
+        "url": "https://earth-search.aws.element84.com/v1/search?intersects=%7B%22type%22%3A%22Polygon%22%2C%22coordinates%22%3A%5B%5B%5B68.52%2C51.7%5D%2C%5B68.52%2C51.92%5D%2C%5B68.2%2C51.92%5D%2C%5B68.2%2C51.7%5D%2C%5B68.52%2C51.7%5D%5D%5D%7D&datetime=2024-04-01T00%3A00%3A00Z%2F2024-04-30T23%3A59%3A59.999999Z&collections=sentinel-2-l2a&limit=100&next=2024-04-01T06%3A34%3A53.386000Z%2CS2A_42UVC_20240401_0_L2A%2Csentinel-2-l2a",
+        "body": null,
+        "attempt": 1,
+        "time_utc": "2026-12-02T07:28:10.322314+00:00",
+        "status": 200,
+        "raw": "raw/0002.bin"
+      }
+    ],
+    "scenes": [
+      {
+        "scene_id": "S2A_42UVC_20240401_0_L2A",
+        "acquisition_start_utc": "2024-04-01T06:34:53.386000+00:00"
+      },
+      {
+        "scene_id": "S2A_42UVC_20240404_0_L2A",
+        "acquisition_start_utc": "2024-04-04T06:44:48.812000+00:00"
+      },
+      {
+        "scene_id": "S2B_42UVC_20240406_0_L2A",
+        "acquisition_start_utc": "2024-04-06T06:34:53.126000+00:00"
+      },
+      {
+        "scene_id": "S2B_42UVC_20240409_0_L2A",
+        "acquisition_start_utc": "2024-04-09T06:44:51.158000+00:00"
+      },
+      {
+        "scene_id": "S2A_42UVC_20240411_0_L2A",
+        "acquisition_start_utc": "2024-04-11T06:34:55.492000+00:00"
+      },
+      {
+        "scene_id": "S2A_42UVC_20240414_1_L2A",
+        "acquisition_start_utc": "2024-04-14T06:44:53.733000+00:00"
+      },
+      {
+        "scene_id": "S2B_42UVC_20240416_0_L2A",
+        "acquisition_start_utc": "2024-04-16T06:34:55.758000+00:00"
+      },
+      {
+        "scene_id": "S2B_42UVC_20240419_0_L2A",
+        "acquisition_start_utc": "2024-04-19T06:44:52.570000+00:00"
+      },
+      {
+        "scene_id": "S2A_42UVC_20240421_0_L2A",
+        "acquisition_start_utc": "2024-04-21T06:34:57.973000+00:00"
+      },
+      {
+        "scene_id": "S2A_42UVC_20240424_0_L2A",
+        "acquisition_start_utc": "2024-04-24T06:44:54.173000+00:00"
+      },
+      {
+        "scene_id": "S2B_42UVC_20240426_0_L2A",
+        "acquisition_start_utc": "2024-04-26T06:34:53.276000+00:00"
+      },
+      {
+        "scene_id": "S2B_42UVC_20240429_0_L2A",
+        "acquisition_start_utc": "2024-04-29T06:44:51.201000+00:00"
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+gate: G1
+prior_knowledge_and_roles:
+  state: PENDING
+  note: P и D назначены по ТЗ. Нужны заполненные журналы прежних знаний и доступа,
+    а также контакт и согласие R.
+scene_metadata:
+  state: DOCUMENTED
+  note: Есть метаданные кандидатов, положительного контроля и отрицательного запроса.
+    Пригодность наблюдения оценивает R отдельно.
+  receipts:
+  - path: evidence/open/asf-e2017-control.json
+    sha256: a137515ab11cbe2c3458797f8572aa609899f3f3a7ab617e01c2988f2fcba9c4
+    holder: ASF DAAC, метаданные; сохранённый контроль запроса
+    issued_at_utc: '2026-12-02T06:46:59+00:00'
+  - path: evidence/open/live-catalog-summary.json
+    sha256: 2d4dd943f8f08f2e840b3b92ef2aa982cd88bb49967dafba1b88a8646dc94e21
+    holder: TRACE, журнал запросов ASF/CDSE/Earth Search
+    issued_at_utc: '2026-12-02T07:28:11.018787+00:00'
+independent_qa_route:
+  state: PENDING
+  note: R и условия хранения и независимой проверки удержанных данных не согласованы.
+station_zero_series_reply:
+  state: PENDING
+  note: Для поста 11433 опубликованы суточные уровни 2017 и ноль 270,48 м БС.
+    Нужны исходная частота и ноль за 2024 год, сведения о высотной привязке и условия доступа.
+historical_controls_inventory:
+  state: PENDING
+  note: Имеются входящие документы. R/держатель выделяет допустимую инженерную опись
+    центральных сооружений и периодов действия.
+rights_and_delivery:
+  state: PENDING
+  note: Нужны условия анализа, доступа R и публикации, держатели и сроки предоставления.

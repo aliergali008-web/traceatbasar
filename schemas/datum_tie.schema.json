@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "correction_m": {
+      "title": "Correction M",
+      "type": "number"
+    },
+    "datum_tie_id": {
+      "minLength": 1,
+      "title": "Datum Tie Id",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "method": {
+      "enum": [
+        "measured_offset",
+        "documented_levelling",
+        "survey_documented_offset",
+        "synthetic"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "reviewed_by": {
+      "minLength": 1,
+      "title": "Reviewed By",
+      "type": "string"
+    },
+    "source_height_system": {
+      "minLength": 1,
+      "title": "Source Height System",
+      "type": "string"
+    },
+    "standard_uncertainty_m": {
+      "minimum": 0,
+      "title": "Standard Uncertainty M",
+      "type": "number"
+    },
+    "station_version_id": {
+      "minLength": 1,
+      "title": "Station Version Id",
+      "type": "string"
+    },
+    "target_height_system": {
+      "minLength": 1,
+      "title": "Target Height System",
+      "type": "string"
+    },
+    "valid_from": {
+      "format": "date-time",
+      "title": "Valid From",
+      "type": "string"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid To"
+    }
+  },
+  "required": [
+    "valid_from",
+    "datum_tie_id",
+    "station_version_id",
+    "source_height_system",
+    "target_height_system",
+    "correction_m",
+    "standard_uncertainty_m",
+    "evidence_ids",
+    "method",
+    "reviewed_by"
+  ],
+  "title": "Tie",
+  "type": "object"
+}

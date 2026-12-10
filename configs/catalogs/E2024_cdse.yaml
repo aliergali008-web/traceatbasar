@@ -1,0 +1,6 @@
+provider: cdse
+event_id: E2024
+start_utc: '2024-01-01T00:00:00Z'
+end_utc: '2025-01-01T00:00:00Z'
+bbox_wgs84: [68.20, 51.70, 68.52, 51.92]
+collection: SENTINEL-1

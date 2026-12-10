@@ -1,0 +1,37 @@
+schema_version: "3.0"
+project_id: TRACE_ATBASAR
+spec_id: TRACE_TS_003
+mode: development
+grid:
+  horizontal_crs: EPSG:32642
+  vertical_crs: EPSG:3855
+  resolution_m: 30
+  sensitivity_resolution_m: 60
+  pixel_convention: PixelIsArea
+  domain_artifact_id: null
+  origin_xy_m: null
+  geoid_artifact_id: null
+roles:
+  programmer_id: P
+  data_lead_id: D
+  reviewer_id: null
+runtime:
+  python_version: null
+  model_lock_sha256: null
+  solver_image_tag: deltares/sfincs-cpu:sfincs-v2.4.0-Galibier-Release
+  solver_image_digest: sha256:4301bffc74f3cb3f334be5d21aa75dfe5742a16c9838942cdfc2f870859fb404
+  hydromt_sfincs_version: "2.0.0"
+  max_workers: 1
+  omp_threads_per_worker: 1
+  measured_peak_rss_gb: null
+paths:
+  raw_root: data/raw
+  normalized_root: data/normalized
+  registry_root: registry
+  derived_root: data/derived
+  model_runs_root: runs
+  validation_vault: null
+release:
+  licence_audit_required: true
+  restricted_raw_allowed_public: false
+  holdout_access_before_freeze: custodian_only

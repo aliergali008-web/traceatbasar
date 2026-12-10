@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "IntakeCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        },
+        "receipts": {
+          "items": {
+            "$ref": "#/$defs/Receipt"
+          },
+          "title": "Receipts",
+          "type": "array"
+        },
+        "state": {
+          "enum": [
+            "PENDING",
+            "DOCUMENTED",
+            "BLOCKED"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "note"
+      ],
+      "title": "IntakeCondition",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "description": "An open, vetted extract or custodian receipt. Never point at a held-out product.",
+      "properties": {
+        "holder": {
+          "minLength": 1,
+          "title": "Holder",
+          "type": "string"
+        },
+        "issued_at_utc": {
+          "format": "date-time",
+          "title": "Issued At Utc",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "holder",
+        "issued_at_utc"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "gate": {
+      "const": "G1",
+      "title": "Gate",
+      "type": "string"
+    },
+    "historical_controls_inventory": {
+      "$ref": "#/$defs/IntakeCondition"
+    },
+    "independent_qa_route": {
+      "$ref": "#/$defs/IntakeCondition"
+    },
+    "prior_knowledge_and_roles": {
+      "$ref": "#/$defs/IntakeCondition"
+    },
+    "rights_and_delivery": {
+      "$ref": "#/$defs/IntakeCondition"
+    },
+    "scene_metadata": {
+      "$ref": "#/$defs/IntakeCondition"
+    },
+    "station_zero_series_reply": {
+      "$ref": "#/$defs/IntakeCondition"
+    }
+  },
+  "required": [
+    "gate",
+    "prior_knowledge_and_roles",
+    "scene_metadata",
+    "independent_qa_route",
+    "station_zero_series_reply",
+    "historical_controls_inventory",
+    "rights_and_delivery"
+  ],
+  "title": "G1Ledger",
+  "type": "object"
+}
