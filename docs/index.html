@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173e38">
+<title>Уровень Жабая 17 апреля 2017 года · TRACE ATBASAR</title>
+<style>
+:root{color-scheme:light;--ink:#173e38;--muted:#4d625a;--paper:#f5f4ed;--teal:#006d63;--rust:#983b21;--line:#b8c5bb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 36px 42px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:21px 0}
+header b{font:700 15px/1.3 ui-monospace,monospace;letter-spacing:.08em}
+a{color:#005e54;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #975600;outline-offset:4px}
+header a{font-size:15px}.intro{padding:32px 0 19px}.station{margin:0 0 10px;color:var(--muted)}
+h1,h2,p,figure{margin:0}h1{max-width:960px;font:normal clamp(37px,5.2vw,72px)/1.03 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:21px;line-height:1.25;margin:0 0 12px}
+.visual{display:grid;grid-template-columns:minmax(0,1fr) 255px;border:1px solid var(--line);background:#fffefa}
+figure{padding:24px 30px 22px}.unit{font-size:14px;color:var(--muted);margin-bottom:11px}
+.plot{position:relative;height:170px;margin:0 26px 0 12px}
+.axis{position:absolute;left:0;right:0;bottom:22px;height:1px;background:var(--line)}
+.tick{position:absolute;bottom:17px;top:6px;border-left:1px dashed #d7ded7}
+.tick span{position:absolute;top:100%;left:0;transform:translateX(-50%);font:14px/1.35 ui-monospace,monospace;color:var(--muted)}
+.point{position:absolute;z-index:1;bottom:22px;border-left:2px solid var(--teal);height:48px;color:var(--teal)}
+.point::after{content:"";position:absolute;left:-6px;top:-4px;width:10px;height:10px;border-radius:50%;background:currentColor}
+.point strong,.point small{position:absolute;white-space:nowrap;left:10px}
+.point strong{font:700 25px/1 ui-monospace,monospace;bottom:calc(100% - 9px)}
+.point small{font-size:14px;bottom:calc(100% + 18px)}
+.high{height:102px;color:var(--rust);border-color:currentColor}.high::after{border-radius:0;transform:rotate(45deg)}
+.high strong,.high small{left:auto;right:10px}
+figcaption{font-size:15px;color:var(--muted);margin-top:15px}
+aside{display:flex;flex-direction:column;justify-content:center;padding:24px;background:var(--ink);color:white}
+aside strong{font:normal 70px/1.1 Georgia,serif;white-space:nowrap}aside strong span{font-size:.5em}
+aside p{margin-top:8px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:30px 0}
+.notes article{border-top:2px solid var(--ink);padding-top:14px}
+footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:15px}
+footer ol{padding-left:22px;margin:0}footer li+li{margin-top:6px}
+@media(max-width:750px){main{padding:0 18px 28px}.visual{grid-template-columns:1fr}
+figure{padding:20px 16px}aside{padding:15px 18px;flex-direction:row;align-items:center;justify-content:start;gap:18px}
+aside strong{font-size:48px}aside p{margin:0}.notes{grid-template-columns:1fr;gap:20px}.intro{padding:24px 0 18px}}
+@media print{@page{margin:14mm}body{background:white;font-size:11pt}main{max-width:none;padding:0}
+header{padding:0 0 8px}header a{display:none}.intro{padding:18px 0}h1{font-size:34pt}.visual{grid-template-columns:1fr 175px}
+figure,aside{padding:12px}aside{color:var(--ink);background:white;border-left:1px solid var(--line);display:block}
+aside strong{font-size:40pt}.notes{grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}
+.visual,article,footer{break-inside:avoid}footer{font-size:9pt}a{color:inherit}}
+</style>
+</head>
+<body><main>
+<header><b>TRACE ATBASAR</b><a href="https://github.com/aliergali008-web/traceatbasar">Код и методика проекта</a></header>
+<div class="intro"><p class="station">Атбасар · Гидропост №&nbsp;11433</p><h1>Уровень Жабая<br>17 апреля 2017 года</h1></div>
+<section class="visual" aria-labelledby="comparison">
+<figure><h2 id="comparison">Среднее за сутки и максимум за год</h2>
+<p class="unit">Уровень воды, см над нулём поста</p>
+<div class="plot" role="img" aria-label="Шкала от 880 до 920 см. Среднее за сутки — 886 см. Годовой максимум — 912 см.">
+<div class="axis"></div>
+<div class="tick" style="left:0"><span>880</span></div><div class="tick" style="left:25%"><span>890</span></div>
+<div class="tick" style="left:50%"><span>900</span></div><div class="tick" style="left:75%"><span>910</span></div>
+<div class="tick" style="left:100%"><span>920</span></div>
+<div class="point" style="left:15%"><small>Среднее за сутки</small><strong>886</strong></div>
+<div class="point high" style="left:80%"><small>Высший за год</small><strong>912</strong></div>
+</div>
+<figcaption>Ноль поста — 270,48 м в Балтийской системе высот (БС). Среднесуточному уровню соответствует отметка <b>279,34&nbsp;м&nbsp;БС</b>, годовому максимуму — <b>279,60&nbsp;м&nbsp;БС</b>.</figcaption>
+</figure><aside aria-label="Разница уровней"><strong>26 <span>см</span></strong><p>Разница между пиком и средним уровнем за те же сутки.</p></aside></section>
+<div class="notes">
+<article><h2>Что даст профиль вала</h2><p>Для следующей сверки нужен один поперечный профиль защитного вала с датой съёмки, привязкой к плану, отметками земли и гребня и системой высот. По нему можно проверить высотную привязку сооружения. Для сравнения с водой у самого вала потребуется оценить местный уровень.</p></article>
+<article><h2>Готовность к реконструкции</h2><p>Проверка исходных данных G1 продолжается. Для её завершения нужны сведения о сооружениях на дату события и высотной привязке, условия использования данных и согласованный порядок независимой проверки.</p></article>
+</div>
+<footer><h2>Источники</h2><ol>
+<li>РГП «Казгидромет». «Ежегодные данные о режиме и ресурсах поверхностных вод суши», 2017 г., вып. 2 «Бассейн реки Есиль». Нур-Султан, 2019. Табл. 1.2, с. 45 PDF — ноль поста, средний уровень и высший уровень за год. Табл. 1.4, с. 112 PDF — уровень при измерении расхода.</li>
+<li>Казгидромет. Раздел 3.1, с. 121 — дополнительная сверка максимума 2017 года. <a href="https://www.kazhydromet.kz/uploads/files/2120/file/6b16914f573ccegb-2024-03-12-2026-final.pdf#page=121">Ежегодный гидрологический бюллетень за 2024 год (PDF)</a>.</li>
+</ol></footer></main></body></html>

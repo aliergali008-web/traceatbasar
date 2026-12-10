@@ -18,3 +18,6 @@ attachments/
 *.docx
 *.xlsx
 TRACE_ATBASAR_demo_*.html
+
+# Reviewed public meeting deck
+!docs/briefing-ru.pdf
