@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "trace-atbasar"
-version = "0.4.0"
+version = "0.5.0"
 description = "Reproducible floodplain reconstruction: pre-G1 data and synthetic verification"
 requires-python = ">=3.12,<3.13"
 dependencies = ["pydantic>=2.10,<3","typer>=0.15,<1","PyYAML>=6,<7","pyarrow>=19,<24","httpx>=0.28,<1","filelock>=3.17,<4","tzdata>=2025.1","shapely>=2,<3","numpy>=2,<3","rasterio>=1.4,<2","pyproj>=3.7,<4","netCDF4>=1.7,<2"]

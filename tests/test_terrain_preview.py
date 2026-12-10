@@ -2,6 +2,7 @@ import json
 import math
 import runpy
 from pathlib import Path
+from zipfile import ZipFile
 
 
 def test_offline_surface_grid() -> None:
@@ -22,6 +23,27 @@ def test_offline_surface_grid() -> None:
 def test_distributed_viewer_matches_source_assets() -> None:
     root = Path(__file__).resolve().parents[1]
     pack = runpy.run_path(str(root / "scripts" / "pack_terrain_view.py"))["pack"]
-    assert pack(root / "docs/index.html") == (root / "docs/atbasar-3d.html").read_text(
-        encoding="utf-8"
-    )
+    html = (root / "docs/atbasar-3d.html").read_bytes()
+    assert pack(root / "docs/index.html").encode("utf-8") == html
+    with ZipFile(root / "docs/atlas-offline.zip") as archive:
+        assert archive.namelist() == ["ATBASAR.html"]
+        assert archive.read("ATBASAR.html") == html
+
+
+def test_meeting_markers_match_the_published_transect() -> None:
+    root = Path(__file__).resolve().parents[1]
+    geojson = json.loads((root / "docs/atbasar.geojson").read_text(encoding="utf-8"))
+    source = runpy.run_path(str(root / "scripts/meeting_geojson.py"))
+    assert source["build"]() == geojson
+    markers = [
+        item
+        for item in geojson["features"]
+        if "Высота поверхности, м EGM2008" in item["properties"]
+    ]
+    assert [
+        (p["Расстояние от А, км"], p["Высота поверхности, м EGM2008"])
+        for p in (item["properties"] for item in markers)
+    ] == [(3.0, 310.6), (7.44, 273.7), (10.2, 288.2)]
+    for item in markers:
+        lon, lat = item["geometry"]["coordinates"]
+        assert 68.26 < lon < 68.44 and 51.76 < lat < 51.87

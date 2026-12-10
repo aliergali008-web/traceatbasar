@@ -50,21 +50,28 @@ aside strong{font-size:40pt}.notes{grid-template-columns:1fr 1fr;gap:20px;margin
 </head>
 <body><main>
 <header><b>TRACE ATBASAR</b><a href="https://github.com/aliergali008-web/traceatbasar">Код и методика проекта</a></header>
-<div class="intro"><p class="station">Казахстан · Акмолинская область</p><h1>Рельеф Атбасара<br>и уровень Жабая</h1></div>
+<div class="intro"><p class="station">Акмолинская область · Казахстан</p><h1>Атбасар и долина Жабая</h1>
+<p class="lead">Найдите город по улицам и железной дороге. Поперечный разрез показывает, как меняется высота от западной возвышенности к руслу Жабая.</p></div>
 <section class="explorer" aria-labelledby="terrain-title">
-<div class="explorer-head"><h2 id="terrain-title">Атбасар и окрестности</h2>
-<div id="modes" class="switch" hidden role="group" aria-label="Вид местности">
-<button type="button" id="iso" aria-pressed="true">Объёмный вид</button><button type="button" id="plan" aria-pressed="false">План</button></div></div>
-<div class="scene"><img id="preview" src="terrain-preview.png" alt="Рельеф Атбасара и окрестностей по данным Copernicus DEM.">
-<canvas id="terrain" hidden role="img" aria-label="Модель поверхности Атбасара и окрестностей"></canvas>
-</div><div class="terrain-strip"><div class="legend-wrap"><b>Высота поверхности</b><span>м, EGM2008</span>
-<div class="ramp"></div><div class="ramp-labels" id="range"><span>271</span><span>298</span><span>324</span></div></div>
-<div id="rotation" hidden class="rot"><span>Поворот</span><button id="left" type="button" aria-label="Повернуть влево">↶</button><button id="right" type="button" aria-label="Повернуть вправо">↷</button><button id="reset" type="button">Сбросить</button></div>
-</div><p id="scene-note">По модели поверхности Copernicus DEM можно различить долину и прилегающие возвышенности.</p>
-<p id="sample" role="status" hidden></p><p class="map-credit">Copernicus DEM GLO-30 · Современные ориентиры <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL&nbsp;1.0</a></p></section>
-<details class="profile" id="profile" hidden><summary>Профиль поверхности с запада на восток</summary>
-<p>Разрез А–Б проходит по ряду модели, ближайшему к метке города. На плане его положение обозначено пунктиром. Расстояние отсчитывается от западного края.</p><div id="profile-chart"></div></details>
-<div class="context"><h2>Как читать поверхность</h2><p>Цвет показывает высоту поверхности, включая здания и растительность. Модель использует систему высот EGM2008. Для сопоставления с уровнями гидропоста в Балтийской системе высот нужна местная высотная привязка.</p></div>
+<div class="explorer-head"><h2 id="terrain-title">Карта поверхности</h2>
+<div class="view-tools"><div id="layers" class="switch" role="group" aria-label="Подложка карты" hidden><button type="button" id="heights" aria-pressed="true">Высоты</button><button type="button" id="satellite" aria-pressed="false">Спутниковый снимок</button></div><div id="modes" class="switch" hidden role="group" aria-label="Вид местности">
+<button type="button" id="plan" aria-pressed="true">План</button><button type="button" id="iso" aria-pressed="false">Объёмный вид</button></div></div></div>
+<div class="atlas-grid"><div class="map-column">
+<div class="scene"><img id="preview" src="meeting-map.png" alt="Атбасар и долина Жабая. На плане отмечены улицы, железная дорога, станция Атбасар-1 и русло. Рядом показаны высоты поверхности вдоль разреза А–Б с запада на восток.">
+<img id="satellite-image" hidden alt="" src="atbasar-summer.jpg" data-crs="EPSG:32642" data-bounds="449640,5735640,460800,5745720" width="744" height="672">
+<canvas id="terrain" hidden role="img" aria-label="Модель поверхности Атбасара и окрестностей"></canvas></div>
+<div id="rotation" hidden class="rot"><span>Повернуть</span><button id="left" type="button" aria-label="Повернуть влево">↶</button><button id="right" type="button" aria-label="Повернуть вправо">↷</button><button id="reset" type="button">Сбросить</button></div>
+<p class="map-credit">Copernicus DEM GLO-30 · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL&nbsp;1.0</a></p>
+</div><div class="atlas-key"><div class="legend-wrap" id="height-key"><b>Высота поверхности</b><span>м, EGM2008</span><div class="ramp"></div><div class="ramp-labels"><span>271</span><span>298</span><span>324</span></div></div>
+<div id="satellite-key" hidden><h3>Летний снимок</h3><p><time datetime="2022-07-24">24 июля 2022 года</time> · Sentinel-2A</p><p>Естественные цвета поверхности. Высоты разреза рассчитаны по Copernicus DEM.</p></div>
+<div class="map-key" aria-label="Условные обозначения"><span class="water-key">Река</span><span class="roads-key">Улицы</span><span class="rail-key">Железная дорога</span><span class="cut-key">Разрез А–Б</span></div>
+<section class="profile" id="profile" hidden><h3>Разрез А–Б</h3><p>С запада на восток через город. Выберите точку на графике или переместите ползунок.</p>
+<div id="profile-chart"></div>
+<label for="profile-index">Точка разреза</label><input id="profile-index" type="range" min="0" step="1">
+<output id="profile-value" for="profile-index"></output>
+</section>
+<p id="scene-note">Шаг модели поверхности — 120 м.</p><p id="sample" role="status" hidden></p></div></div></section>
+<div class="context"><h2>Что видно в долине</h2><p>По разрезу можно сравнить возвышенности и понижения у реки. Высота поверхности включает здания и растительность. Чтобы проверить защитный вал в конкретном месте, нужны отметки земли и гребня по съёмке.</p></div>
 <div class="water-title"><p class="station">Наблюдения · Гидропост №&nbsp;11433</p><h2>Жабай 17 апреля 2017 года</h2></div>
 <section class="visual" aria-labelledby="comparison">
 <figure><h2 id="comparison">Среднее за сутки и максимум за год</h2>
@@ -77,7 +84,7 @@ aside strong{font-size:40pt}.notes{grid-template-columns:1fr 1fr;gap:20px;margin
 <div class="point" style="left:15%"><small>Среднее за сутки</small><strong>886</strong></div>
 <div class="point high" style="left:80%"><small>Высший за год</small><strong>912</strong></div>
 </div>
-<figcaption>Ноль поста — 270,48 м в Балтийской системе высот (БС). Среднесуточному уровню соответствует отметка <b>279,34&nbsp;м&nbsp;БС</b>, годовому максимуму — <b>279,60&nbsp;м&nbsp;БС</b>.</figcaption>
+<figcaption>Ноль поста — 270,48 м в Балтийской системе высот (БС). Среднесуточному уровню соответствует отметка <b>279,34&nbsp;м&nbsp;БС</b>, годовому максимуму — <b>279,60&nbsp;м&nbsp;БС</b>. Для сравнения этих отметок с высотами карты в EGM2008 нужна местная высотная привязка.</figcaption>
 </figure><aside aria-label="Разница уровней"><strong>26 <span>см</span></strong><p>Разница между пиком и средним уровнем за те же сутки.</p></aside></section>
 <div class="notes">
 <article><h2>Что даст профиль вала</h2><p>Для следующей сверки нужен один поперечный профиль защитного вала с датой съёмки, привязкой к плану, отметками земли и гребня и системой высот. По нему можно проверить высотную привязку сооружения. Для сравнения с водой у самого вала потребуется оценить местный уровень.</p></article>
@@ -85,8 +92,9 @@ aside strong{font-size:40pt}.notes{grid-template-columns:1fr 1fr;gap:20px;margin
 </div>
 <footer><h2>Источники</h2><details id="terrain-source"><summary>Модель поверхности и географические ориентиры</summary>
 <p>Copernicus DEM GLO-30 Public, вертикальная система EGM2008. <a id="license" href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Описание продукта</a>.</p>
+<p>Летний снимок Sentinel-2A L2A, 24 июля 2022 года, участок представлен с шагом 15 м. <span lang="en">Contains modified Copernicus Sentinel data 2022.</span> <a href="https://github.com/aliergali008-web/traceatbasar/blob/main/docs/atbasar-summer.json">Сцена и обработка снимка</a>.</p>
 <p lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</p><p lang="en">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30</p><p><a href="https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N51_00_E068_00_DEM/INFO/eula_F.pdf">Условия лицензии Copernicus DEM (PDF)</a> · <a href="https://github.com/aliergali008-web/traceatbasar/blob/main/docs/terrain.md">Данные и метод построения</a>.</p></details><ol>
 <li>РГП «Казгидромет». «Ежегодные данные о режиме и ресурсах поверхностных вод суши», 2017 г., вып. 2 «Бассейн реки Есиль». Нур-Султан, 2019. Табл. 1.2, с. 45 PDF — ноль поста, средний уровень и высший уровень за год. Табл. 1.4, с. 112 PDF — уровень при измерении расхода.</li>
 <li>Казгидромет. Раздел 3.1, с. 121 — дополнительная сверка максимума 2017 года. <a href="https://www.kazhydromet.kz/uploads/files/2120/file/6b16914f573ccegb-2024-03-12-2026-final.pdf#page=121">Ежегодный гидрологический бюллетень за 2024 год (PDF)</a>.</li>
 </ol></footer></main>
-<script src="terrain-data.js"></script><script src="overlay-data.js"></script><script src="terrain-view.js"></script></body></html>
+<script src="terrain-data.js"></script><script src="overlay-data.js"></script><script src="city-data.js"></script><script src="terrain-view.js"></script></body></html>

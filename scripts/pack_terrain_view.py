@@ -2,15 +2,18 @@
 
 import argparse
 import base64
+import hashlib
+import json
 import re
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ASSETS = {
     "link": {"terrain.css"},
-    "script": {"terrain-view.js", "terrain-data.js", "overlay-data.js"},
-    "img": {"terrain-preview.png"},
+    "script": {"terrain-view.js", "terrain-data.js", "overlay-data.js", "city-data.js"},
+    "img": {"meeting-map.png", "atbasar-summer.jpg"},
 }
 
 
@@ -40,9 +43,25 @@ class ViewerAssets(HTMLParser):
             raise ValueError(f"Resource resolves outside the expected location: {name}")
         if tag == "img":
             data = path.read_bytes()
-            if not data.startswith(b"\x89PNG\r\n\x1a\n"):
-                raise ValueError(f"Expected PNG data in {name}")
-            uri = "data:image/png;base64," + base64.b64encode(data).decode("ascii")
+            mime, signature = (
+                ("image/jpeg", b"\xff\xd8\xff")
+                if path.suffix == ".jpg"
+                else ("image/png", b"\x89PNG\r\n\x1a\n")
+            )
+            if not data.startswith(signature):
+                raise ValueError(f"Unexpected image format in {name}")
+            if mime == "image/jpeg":
+                metadata = json.loads((self.root / "atbasar-summer.json").read_text("utf-8"))
+                bounds = [int(v) for v in (attributes.get("data-bounds") or "").split(",")]
+                if (
+                    metadata["bounds"] != bounds
+                    or metadata["crs"] != attributes.get("data-crs")
+                    or str(metadata["width"]) != attributes.get("width")
+                    or str(metadata["height"]) != attributes.get("height")
+                    or metadata["jpegSha256"] != hashlib.sha256(data).hexdigest()
+                ):
+                    raise ValueError("Satellite image or map registration differs from metadata")
+            uri = f"data:{mime};base64," + base64.b64encode(data).decode("ascii")
             img_attrs = [(k, uri if k == "src" else v) for k, v in attrs]
             replacement = (
                 "<img"
@@ -88,14 +107,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("docs/index.html"))
     parser.add_argument("output", type=Path)
+    parser.add_argument("--zip", type=Path, help="Also package ATBASAR.html in a ZIP archive")
     args = parser.parse_args()
     if args.source.resolve() == args.output.resolve():
         parser.error("Choose an output path distinct from the source page")
     if args.output.suffix.lower() != ".html":
         parser.error("Expected an .html output file")
+    if args.zip and args.zip.suffix.lower() != ".zip":
+        parser.error("Expected a .zip archive path")
     try:
-        result = pack(args.source)
-        args.output.write_bytes(result.encode("utf-8"))
+        result = pack(args.source).encode("utf-8")
+        args.output.write_bytes(result)
+        if args.zip:
+            member = ZipInfo("ATBASAR.html", date_time=(1980, 1, 1, 0, 0, 0))
+            member.create_system = 3
+            member.external_attr = 0o100644 << 16
+            with ZipFile(args.zip, "w") as archive:
+                archive.writestr(member, result, compress_type=ZIP_DEFLATED, compresslevel=9)
     except (ValueError, OSError) as exc:
         parser.exit(1, f"Terrain viewer packaging failed: {exc}\n")
 

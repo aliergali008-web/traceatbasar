@@ -1,0 +1,55 @@
+{
+  "crs": "EPSG:32642",
+  "bounds": [
+    449640,
+    5735640,
+    460800,
+    5745720
+  ],
+  "boundsConvention": "outer pixel edges: west,south,east,north",
+  "width": 744,
+  "height": 672,
+  "affine": [
+    15,
+    0,
+    449640,
+    0,
+    -15,
+    5745720
+  ],
+  "pixelSizeMetres": 15,
+  "source": {
+    "id": "S2A_42UVC_20220724_0_L2A",
+    "datetime": "2022-07-24T06:45:02.229000Z",
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_42UVC_20220724_0_L2A",
+    "product": "S2A_MSIL2A_20220724T063641_N0400_R120_T42UVC_20220724T122900.SAFE",
+    "credit": "Contains modified Copernicus Sentinel data 2022",
+    "license": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+    "catalogLicense": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice",
+    "terms": "https://dataspace.copernicus.eu/terms-and-conditions",
+    "assets": {
+      "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/U/VC/2022/7/S2A_42UVC_20220724_0_L2A/TCI.tif",
+      "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/U/VC/2022/7/S2A_42UVC_20220724_0_L2A/SCL.tif"
+    },
+    "bands": [
+      "B04",
+      "B03",
+      "B02"
+    ],
+    "processing": "L2A true-colour image (TCI) at 10 m, bilinear resampling to 15 m, JPEG quality 92"
+  },
+  "quality": {
+    "sceneCloudPercent": 0.001168,
+    "sclResolutionMetres": 20,
+    "sclCounts": {
+      "4": 64851,
+      "5": 215721,
+      "6": 333,
+      "7": 327
+    },
+    "cloudCirrusPercent": 0.0,
+    "cloudShadowPercent": 0.0,
+    "nodataPercent": 0
+  },
+  "jpegSha256": "f1b10760c87b879ff062ed9478e90ba466dd80c9693a2f2a53123fe52257421e"
+}
