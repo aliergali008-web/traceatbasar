@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173e38">
-<title>Уровень Жабая 17 апреля 2017 года · TRACE ATBASAR</title>
+<title>Рельеф Атбасара и уровень Жабая · TRACE ATBASAR</title>
 <style>
 :root{color-scheme:light;--ink:#173e38;--muted:#4d625a;--paper:#f5f4ed;--teal:#006d63;--rust:#983b21;--line:#b8c5bb}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
@@ -46,10 +46,26 @@ figure,aside{padding:12px}aside{color:var(--ink);background:white;border-left:1p
 aside strong{font-size:40pt}.notes{grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}
 .visual,article,footer{break-inside:avoid}footer{font-size:9pt}a{color:inherit}}
 </style>
+<link rel="stylesheet" href="terrain.css">
 </head>
 <body><main>
 <header><b>TRACE ATBASAR</b><a href="https://github.com/aliergali008-web/traceatbasar">Код и методика проекта</a></header>
-<div class="intro"><p class="station">Атбасар · Гидропост №&nbsp;11433</p><h1>Уровень Жабая<br>17 апреля 2017 года</h1></div>
+<div class="intro"><p class="station">Казахстан · Акмолинская область</p><h1>Рельеф Атбасара<br>и уровень Жабая</h1></div>
+<section class="explorer" aria-labelledby="terrain-title">
+<div class="explorer-head"><h2 id="terrain-title">Атбасар и окрестности</h2>
+<div id="modes" class="switch" hidden role="group" aria-label="Вид местности">
+<button type="button" id="iso" aria-pressed="true">Объёмный вид</button><button type="button" id="plan" aria-pressed="false">План</button></div></div>
+<div class="scene"><img id="preview" src="terrain-preview.png" alt="Рельеф Атбасара и окрестностей по данным Copernicus DEM.">
+<canvas id="terrain" hidden role="img" aria-label="Модель поверхности Атбасара и окрестностей"></canvas>
+</div><div class="terrain-strip"><div class="legend-wrap"><b>Высота поверхности</b><span>м, EGM2008</span>
+<div class="ramp"></div><div class="ramp-labels" id="range"><span>271</span><span>298</span><span>324</span></div></div>
+<div id="rotation" hidden class="rot"><span>Поворот</span><button id="left" type="button" aria-label="Повернуть влево">↶</button><button id="right" type="button" aria-label="Повернуть вправо">↷</button><button id="reset" type="button">Сбросить</button></div>
+</div><p id="scene-note">По модели поверхности Copernicus DEM можно различить долину и прилегающие возвышенности.</p>
+<p id="sample" role="status" hidden></p><p class="map-credit">Copernicus DEM GLO-30 · Современные ориентиры <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL&nbsp;1.0</a></p></section>
+<details class="profile" id="profile" hidden><summary>Профиль поверхности с запада на восток</summary>
+<p>Разрез А–Б проходит по ряду модели, ближайшему к метке города. На плане его положение обозначено пунктиром. Расстояние отсчитывается от западного края.</p><div id="profile-chart"></div></details>
+<div class="context"><h2>Как читать поверхность</h2><p>Цвет показывает высоту поверхности, включая здания и растительность. Модель использует систему высот EGM2008. Для сопоставления с уровнями гидропоста в Балтийской системе высот нужна местная высотная привязка.</p></div>
+<div class="water-title"><p class="station">Наблюдения · Гидропост №&nbsp;11433</p><h2>Жабай 17 апреля 2017 года</h2></div>
 <section class="visual" aria-labelledby="comparison">
 <figure><h2 id="comparison">Среднее за сутки и максимум за год</h2>
 <p class="unit">Уровень воды, см над нулём поста</p>
@@ -67,7 +83,10 @@ aside strong{font-size:40pt}.notes{grid-template-columns:1fr 1fr;gap:20px;margin
 <article><h2>Что даст профиль вала</h2><p>Для следующей сверки нужен один поперечный профиль защитного вала с датой съёмки, привязкой к плану, отметками земли и гребня и системой высот. По нему можно проверить высотную привязку сооружения. Для сравнения с водой у самого вала потребуется оценить местный уровень.</p></article>
 <article><h2>Готовность к реконструкции</h2><p>Проверка исходных данных G1 продолжается. Для её завершения нужны сведения о сооружениях на дату события и высотной привязке, условия использования данных и согласованный порядок независимой проверки.</p></article>
 </div>
-<footer><h2>Источники</h2><ol>
+<footer><h2>Источники</h2><details id="terrain-source"><summary>Модель поверхности и географические ориентиры</summary>
+<p>Copernicus DEM GLO-30 Public, вертикальная система EGM2008. <a id="license" href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Описание продукта</a>.</p>
+<p lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</p><p lang="en">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30</p><p><a href="https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N51_00_E068_00_DEM/INFO/eula_F.pdf">Условия лицензии Copernicus DEM (PDF)</a> · <a href="https://github.com/aliergali008-web/traceatbasar/blob/main/docs/terrain.md">Данные и метод построения</a>.</p></details><ol>
 <li>РГП «Казгидромет». «Ежегодные данные о режиме и ресурсах поверхностных вод суши», 2017 г., вып. 2 «Бассейн реки Есиль». Нур-Султан, 2019. Табл. 1.2, с. 45 PDF — ноль поста, средний уровень и высший уровень за год. Табл. 1.4, с. 112 PDF — уровень при измерении расхода.</li>
 <li>Казгидромет. Раздел 3.1, с. 121 — дополнительная сверка максимума 2017 года. <a href="https://www.kazhydromet.kz/uploads/files/2120/file/6b16914f573ccegb-2024-03-12-2026-final.pdf#page=121">Ежегодный гидрологический бюллетень за 2024 год (PDF)</a>.</li>
-</ol></footer></main></body></html>
+</ol></footer></main>
+<script src="terrain-data.js"></script><script src="overlay-data.js"></script><script src="terrain-view.js"></script></body></html>

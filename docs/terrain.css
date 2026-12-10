@@ -1,0 +1,24 @@
+[hidden]{display:none!important}.explorer{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fffefa}
+.explorer-head,.terrain-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:15px 22px}
+.explorer-head{border-bottom:1px solid var(--line)}.explorer-head h2{margin:0;font-size:20px}
+button{font:600 14px/1.2 system-ui,sans-serif;color:var(--ink);border:1px solid #b4c4b9;background:white;padding:9px 12px;border-radius:5px;cursor:pointer}
+button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #986219;outline-offset:2px}
+button:hover{background:#e5ede6}.switch{display:flex;gap:3px;padding:3px;background:#eaf0e9;border-radius:6px}
+.switch button{background:transparent;border:0}.switch button[aria-pressed=true]{background:#204d43;color:white}
+.scene{position:relative;background:#e8ede5;background-image:linear-gradient(#305c4710 1px,transparent 1px),linear-gradient(90deg,#305c4710 1px,transparent 1px);background-size:28px 28px}
+.scene img{width:100%;display:block;max-height:540px;object-fit:contain}
+.scene canvas{display:block;width:100%;height:clamp(360px,41vw,480px);touch-action:pan-y;outline-offset:-4px}
+.terrain-strip{border-top:1px solid var(--line);padding-bottom:8px}.legend-wrap{width:230px;max-width:100%;font-size:13px}
+.legend-wrap span{margin-left:6px;color:var(--muted)}.ramp{height:8px;margin:5px 0 1px;border-radius:3px;background:linear-gradient(to right,#32675f,#73a38b,#bbc99a,#ddc58c,#b88961,#976b51)}
+.ramp-labels{display:flex;justify-content:space-between;font:13px ui-monospace,monospace}.rot{display:flex;align-items:center;gap:5px}
+.rot span{margin-right:5px;font-size:14px}.rot button{min-width:40px}
+#scene-note,#sample{font-size:14px;color:var(--muted);margin:5px 22px 14px}#sample{font-weight:600;color:var(--ink)}
+.context{margin:19px 0 36px;max-width:850px}.context h2{font-size:17px;margin:0 0 4px}.context p{font-size:16px}
+.water-title h2{font:normal clamp(30px,3.5vw,46px)/1.1 Georgia,serif;margin-bottom:16px}
+footer details{margin:0 0 15px}footer summary{cursor:pointer}footer details p{margin:8px 0;max-width:92ch}
+@media(max-width:620px){.explorer-head,.terrain-strip{padding:12px}.scene canvas{height:310px}
+.explorer-head h2{font-size:17px}.switch button{font-size:13px;padding:8px}.rot{gap:3px}
+#scene-note,#sample{margin:7px 12px 13px}.terrain-strip{align-items:flex-start}.intro{padding-bottom:17px}
+.legend-wrap{width:200px}.rot button{padding:6px 8px;min-width:32px}.rot span{display:none}}
+@media print{.scene canvas,.switch,.rot,#sample{display:none!important}.scene img,.scene img[hidden]{display:block!important;width:auto;margin:auto;max-width:100%;max-height:85mm}.terrain-strip{display:none}.explorer{break-inside:avoid}.context{margin:10px 0}.water-title{break-before:page}}
+.map-credit{font-size:12px;color:var(--muted);padding:0 22px 12px}.profile{margin:13px 0 0;border:1px solid var(--line);border-radius:5px;padding:11px 15px}.profile summary{font-weight:650;cursor:pointer}.profile p{margin:8px 0;font-size:14px}.profile svg{display:block;width:100%;height:165px}.legend-wrap .ramp-labels span{margin:0}.rot button:disabled{opacity:.5;cursor:default}
